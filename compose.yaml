@@ -8,6 +8,8 @@
 #
 # All four nodes are the same image; NODE_ROLE picks the station.
 
+name: factory-workshop
+
 x-station: &station
   build: ./nodes
   image: factory-workshop-station
