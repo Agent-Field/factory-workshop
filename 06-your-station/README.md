@@ -12,6 +12,10 @@ flowchart LR
   S --> W --> RV[reviewer.review] --> M{merge}
 ```
 
+![Your station appears as an agent node in AgentField and on the run graph](../docs/media/06-your-station.gif)
+
+[MP4 for slides](../docs/media/06-your-station.mp4)
+
 ## 1. The station: a prompt and a reasoner
 
 In [`nodes/stations.go`](../nodes/stations.go), copy `registerReviewer` to

@@ -1,9 +1,18 @@
 # factory-workshop
 
-Build a software factory on your laptop, one station at a time. Start with a
-single coding agent that turns a GitHub issue into a merged pull request. End
-with a crew of agents building a product from one paragraph, while a person
-signs off only where a mistake would be expensive.
+<p align="center">
+  <img src="docs/media/hero.gif" alt="A GitHub issue labelled factory becomes a WorkAF job; AgentField runs planner, coder and reviewer; a risky plan waits for a person; a lead agent files issues that the factory builds" width="100%">
+</p>
+
+<p align="center">
+  <b>GitHub issue &rarr; WorkAF &rarr; AgentField agent nodes &rarr; merged pull request</b><br>
+  Build a software factory on your laptop, one station at a time.
+  <a href="docs/media/hero.mp4">MP4 for slides</a>
+</p>
+
+Start with a single coding agent that turns a GitHub issue into a merged pull
+request. End with a crew of agents building a product from one paragraph, while
+a person signs off only where a mistake would be expensive.
 
 ```mermaid
 flowchart LR
@@ -20,33 +29,82 @@ flowchart LR
   C -- pull requests --> GH
 ```
 
-- **AgentField** is the control plane. Every run, every call between nodes and
-  every pause for a person is visible at http://localhost:8080.
-- **The nodes** are in [`nodes/`](nodes). `coder`, `reviewer` and `planner` are
-  stations; each is one coding-agent call in a fresh clone of your repository.
-  `factory` writes no code: it moves an issue through the stations.
-- **WorkAF** is where you talk to agents. Its factory picks up labelled
-  issues and hands them to AgentField.
+| Part | What it is |
+|---|---|
+| **AgentField** | The control plane at http://localhost:8080. Every run, every call between nodes and every pause for a person is visible there. |
+| **The nodes** | [`nodes/`](nodes). `coder`, `reviewer` and `planner` are stations: one coding-agent call each, in a fresh clone of your repository. `factory` writes no code; it moves an issue through the stations. |
+| **WorkAF** | Where you talk to agents. Its factory picks up labelled issues and hands them to AgentField. |
 
 ## Steps
 
-| | Step | The factory | Time |
-|---|---|---|---|
-| 00 | [Set up](00-setup) | AgentField and four nodes running, a repository, WorkAF connected | 10 min |
-| 01 | [One coder](01-one-coder) | issue → coder → merge | 5 min |
-| 02 | [A reviewer](02-reviewer) | + an independent reviewer must approve | 5 min |
-| 03 | [A planner](03-planner) | + a plan that coder and reviewer both follow | 5 min |
-| 04 | [A person, only where it matters](04-human-gate) | + a person approves big or risky plans | 5 min |
-| 05 | [Hand it to a crew](05-crew) | an agent plans the product and files the issues; helpers keep main green | 10+ min |
-| 06 | [Add your own station](06-your-station) | a security reviewer, a tester, your idea | open |
+Each step has a screen recording of WorkAF (left) and AgentField (right) on the real apps. Click a picture to open the step.
 
-Each step has a screen recording of WorkAF and AgentField side by side: a GIF in the step, an MP4 in [`docs/media`](docs/media) for slides.
-
-Each level is one line in your repository's `.codeaf/factory.yaml`:
-
-```sh
-scripts/level.sh 2 <you>/my-floor
-```
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="00-setup"><img src="docs/media/posters/00-setup.jpg" alt="Step 00"></a><br>
+<b><a href="00-setup">00 &middot; Set up</a></b> &middot; 10 min<br>
+AgentField and four nodes running, a repository, WorkAF connected.
+</td>
+<td width="50%" valign="top">
+<a href="00-setup#run-and-change-the-factory"><img src="docs/media/posters/00-run.jpg" alt="Run and change the factory"></a><br>
+<b><a href="00-setup#run-and-change-the-factory">Run and change the factory</a></b><br>
+<code>docker compose</code> runs it; one line in <code>.codeaf/factory.yaml</code> picks the level.
+</td>
+</tr>
+<tr>
+<td valign="top">
+<a href="01-one-coder"><img src="docs/media/posters/01.jpg" alt="Step 01"></a><br>
+<b><a href="01-one-coder">01 &middot; One coder</a></b> &middot; 5 min<br>
+issue &rarr; coder &rarr; merge
+</td>
+<td valign="top">
+<a href="02-reviewer"><img src="docs/media/posters/02.jpg" alt="Step 02"></a><br>
+<b><a href="02-reviewer">02 &middot; A reviewer</a></b> &middot; 5 min<br>
++ an independent reviewer must approve
+</td>
+</tr>
+<tr>
+<td valign="top">
+<a href="03-planner"><img src="docs/media/posters/03.jpg" alt="Step 03"></a><br>
+<b><a href="03-planner">03 &middot; A planner</a></b> &middot; 5 min<br>
++ a plan that coder and reviewer both follow
+</td>
+<td valign="top">
+<a href="04-human-gate"><img src="docs/media/posters/04.jpg" alt="Step 04"></a><br>
+<b><a href="04-human-gate">04 &middot; A person, only where it matters</a></b> &middot; 5 min<br>
++ a person approves big or risky plans
+</td>
+</tr>
+<tr>
+<td valign="top">
+<a href="05-crew"><img src="docs/media/posters/05.jpg" alt="Step 05"></a><br>
+<b><a href="05-crew">05 &middot; Hand it to a crew</a></b> &middot; 10+ min<br>
+a lead agent plans the product and files the issues
+</td>
+<td valign="top">
+<a href="05-crew#steer-it-like-a-person"><img src="docs/media/posters/05-steer.jpg" alt="Steer the crew"></a><br>
+<b><a href="05-crew#steer-it-like-a-person">Steer the crew</a></b><br>
+ask for more mid-flight; ratify a helper that keeps main green
+</td>
+</tr>
+<tr>
+<td valign="top">
+<a href="06-your-station"><img src="docs/media/posters/06.jpg" alt="Step 06"></a><br>
+<b><a href="06-your-station">06 &middot; Add your own station</a></b> &middot; open<br>
+a security reviewer, a tester, your idea
+</td>
+<td valign="top">
+<b>The four levels</b><br><br>
+<code>1</code> coder &rarr; merge<br>
+<code>2</code> coder &rarr; reviewer &rarr; merge<br>
+<code>3</code> planner &rarr; coder &rarr; reviewer &rarr; merge<br>
+<code>4</code> planner &rarr; <i>person, if risky</i> &rarr; coder &rarr; reviewer &rarr; merge<br><br>
+Each level is one line in your repository:<br>
+<code>scripts/level.sh 2 &lt;you&gt;/my-floor</code>
+</td>
+</tr>
+</table>
 
 ## Quick start
 
