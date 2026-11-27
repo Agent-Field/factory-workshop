@@ -1,0 +1,10 @@
+# Level 4: a person approves the plan when it is big or risky.
+# Install into your repository with: scripts/level.sh 4 <you>/my-floor
+pipeline:
+  issue: [build]
+steps:
+  build:
+    label: Build on AgentField
+    kind: agentfield
+    prompt: factory.plan_gate_build
+    input: {repo_url: '{repo_url}', issue_number: '{issue_number}', title: '{title}', body: '{body}'}

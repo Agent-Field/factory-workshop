@@ -1,0 +1,66 @@
+# A software factory on your machine.
+#
+#   control-plane  AgentField: runs, run graphs, approvals   http://localhost:8080
+#   factory        the pipelines (levels 1-4); writes no code, only calls the stations
+#   coder          writes or fixes a pull request
+#   reviewer       judges a pull request it did not write
+#   planner        turns an issue into a plan
+#
+# All four nodes are the same image; NODE_ROLE picks the station.
+
+x-station: &station
+  build: ./nodes
+  image: factory-workshop-station
+  env_file: .env
+  depends_on: [control-plane]
+  restart: unless-stopped
+
+services:
+  control-plane:
+    image: agentfield/control-plane:v0.1.146
+    environment:
+      AGENTFIELD_HOME: /data
+      AGENTFIELD_HTTP_ADDR: 0.0.0.0:8080
+      AGENTFIELD_MODE: local
+      AGENTFIELD_STORAGE_MODE: local
+      # The level-4 plan gate pauses a run; the control plane calls the
+      # factory node back when a person answers. Its SSRF guard refuses
+      # private addresses unless the host is allowed here.
+      AGENTFIELD_WEBHOOK_ALLOWED_HOSTS: factory
+    ports: ["${AGENTFIELD_PORT:-8080}:8080"]
+    volumes: [agentfield-data:/data]
+    restart: unless-stopped
+
+  factory:
+    <<: *station
+    environment:
+      NODE_ROLE: factory
+      AGENTFIELD_URL: http://control-plane:8080
+      AGENT_CALLBACK_URL: http://factory:8001
+
+  coder:
+    <<: *station
+    environment:
+      NODE_ROLE: coder
+      MODEL: ${CODER_MODEL:-deepseek/deepseek-v4.1-flash}
+      AGENTFIELD_URL: http://control-plane:8080
+      AGENT_CALLBACK_URL: http://coder:8001
+
+  reviewer:
+    <<: *station
+    environment:
+      NODE_ROLE: reviewer
+      MODEL: ${REVIEWER_MODEL:-deepseek/deepseek-v4.1-flash}
+      AGENTFIELD_URL: http://control-plane:8080
+      AGENT_CALLBACK_URL: http://reviewer:8001
+
+  planner:
+    <<: *station
+    environment:
+      NODE_ROLE: planner
+      MODEL: ${PLANNER_MODEL:-deepseek/deepseek-v4.1-flash}
+      AGENTFIELD_URL: http://control-plane:8080
+      AGENT_CALLBACK_URL: http://planner:8001
+
+volumes:
+  agentfield-data:

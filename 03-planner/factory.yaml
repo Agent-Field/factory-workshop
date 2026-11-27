@@ -1,0 +1,10 @@
+# Level 3: a planner plans first; coder and reviewer follow the plan.
+# Install into your repository with: scripts/level.sh 3 <you>/my-floor
+pipeline:
+  issue: [build]
+steps:
+  build:
+    label: Build on AgentField
+    kind: agentfield
+    prompt: factory.plan_build
+    input: {repo_url: '{repo_url}', issue_number: '{issue_number}', title: '{title}', body: '{body}'}

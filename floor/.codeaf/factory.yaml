@@ -1,0 +1,15 @@
+# How WorkAF's factory handles this repository's issues: one step that hands
+# the issue to the factory node on AgentField. The level is the `prompt`:
+#   factory.solve            1  one coder writes it, it merges
+#   factory.solve_reviewed   2  + an independent reviewer must approve
+#   factory.plan_build       3  + a planner plans first; coder and reviewer follow the plan
+#   factory.plan_gate_build  4  + a person approves the plan when it is big or risky
+# Edit it here, or run scripts/level.sh <n> owner/name from the workshop repo.
+pipeline:
+  issue: [build]
+steps:
+  build:
+    label: Build on AgentField
+    kind: agentfield
+    prompt: factory.solve
+    input: {repo_url: '{repo_url}', issue_number: '{issue_number}', title: '{title}', body: '{body}'}
