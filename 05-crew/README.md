@@ -17,6 +17,10 @@ flowchart LR
   PR -. bases landed .-> H2
 ```
 
+![One paragraph to a lead agent; it files issues; the factory builds two at once](../docs/media/05-crew.gif)
+
+[MP4 for slides](../docs/media/05-crew.mp4)
+
 ## Start it
 
 Start a new agent in WorkAF (not Afi, which manages WorkAF itself) and paste
@@ -54,7 +58,12 @@ this, with your own first line:
 
 ## Steer it like a person
 
-Type into the chat while it works. Things that came up in practice:
+Type into the chat while it works.
+
+![A new ask mid-flight: the lead files the issue, proposes a main-guardian helper, the person ratifies it, the factory merges the change](../docs/media/05-steer.gif)
+
+[MP4 for slides](../docs/media/05-steer.mp4)
+ Things that came up in practice:
 
 - *"Skip the GitHub connector, use the gh CLI."*
 - *"The contract is on main already, file the next wave now."*

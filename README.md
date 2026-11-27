@@ -40,6 +40,8 @@ flowchart LR
 | 05 | [Hand it to a crew](05-crew) | an agent plans the product and files the issues; helpers keep main green | 10+ min |
 | 06 | [Add your own station](06-your-station) | a security reviewer, a tester, your idea | open |
 
+Each step has a screen recording of WorkAF and AgentField side by side: a GIF in the step, an MP4 in [`docs/media`](docs/media) for slides.
+
 Each level is one line in your repository's `.codeaf/factory.yaml`:
 
 ```sh

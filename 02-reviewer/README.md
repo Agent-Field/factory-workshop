@@ -12,6 +12,10 @@ flowchart LR
   RV -- still no after 2 rounds --> X([factory:failed])
 ```
 
+![factory.solve_reviewed: coder writes, reviewer approves, merged](../docs/media/02-reviewer.gif)
+
+[MP4 for slides](../docs/media/02-reviewer.mp4)
+
 ```sh
 scripts/level.sh 2 <you>/my-floor     # prompt: factory.solve_reviewed
 ```

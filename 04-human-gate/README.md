@@ -17,6 +17,10 @@ flowchart LR
   RV -- must fix --> W
 ```
 
+![A risky plan pauses; the person approves it in WorkAF; AgentField shows the approval and the run continues](../docs/media/04-human-gate.gif)
+
+[MP4 for slides](../docs/media/04-human-gate.mp4)
+
 ```sh
 scripts/level.sh 4 <you>/my-floor     # prompt: factory.plan_gate_build
 ```

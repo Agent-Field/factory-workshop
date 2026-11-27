@@ -10,6 +10,10 @@ flowchart LR
   M -- main moved --> RB[coder.write<br/>rebase] --> M2{merge} --> D
 ```
 
+![An issue labelled factory becomes a WorkAF job, AgentField runs factory.solve, the pull request merges](../docs/media/01-one-coder.gif)
+
+[MP4 for slides](../docs/media/01-one-coder.mp4)
+
 ```sh
 scripts/level.sh 1 <you>/my-floor     # prompt: factory.solve
 ```

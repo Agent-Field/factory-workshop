@@ -15,6 +15,10 @@ flowchart LR
   P -. plan .-> RV
 ```
 
+![factory.plan_build: plan, write, review, merged](../docs/media/03-planner.gif)
+
+[MP4 for slides](../docs/media/03-planner.mp4)
+
 ```sh
 scripts/level.sh 3 <you>/my-floor     # prompt: factory.plan_build
 ```

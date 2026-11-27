@@ -22,6 +22,10 @@ flowchart LR
   C -- pull requests --> GH
 ```
 
+![WorkAF and AgentField side by side: turn on the repository, route the factory label, four nodes online](../docs/media/00-setup.gif)
+
+[MP4 for slides](../docs/media/00-setup.mp4)
+
 ## You need
 
 - Docker
@@ -75,6 +79,24 @@ Now any issue labelled `factory` in that repository becomes a WorkAF job.
 The job's one step, set by `.codeaf/factory.yaml`, calls the factory node on AgentField.
 
 ![WorkAF Jobs: an issue running on AgentField](../docs/img/00-workaf-job.png)
+
+## Run and change the factory
+
+The factory is the five containers in `compose.yaml`. You run it like any compose stack:
+
+```sh
+docker compose ps                 # control-plane, factory, coder, reviewer, planner
+docker compose logs -f coder      # what a station is doing
+docker compose up -d --build      # after you change nodes/
+docker compose down               # stop; add -v to clear run history
+```
+
+What the factory does with an issue is one line in the repository, `.codeaf/factory.yaml`.
+Change it with `scripts/level.sh`; WorkAF re-reads the file within a few minutes, with no restart.
+
+![Terminal: docker compose ps and the repo's factory.yaml; WorkAF Sources and Pipeline; level.sh switches the level and WorkAF picks it up](../docs/media/00-run-the-factory.gif)
+
+[MP4 for slides](../docs/media/00-run-the-factory.mp4)
 
 ## Check it works
 
