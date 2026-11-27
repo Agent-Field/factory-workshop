@@ -74,6 +74,8 @@ program with tests, CI, the labels `factory`, `factory:working` and
 Now any issue labelled `factory` in that repository becomes a WorkAF job.
 The job's one step, set by `.codeaf/factory.yaml`, calls the factory node on AgentField.
 
+![WorkAF Jobs: an issue running on AgentField](../docs/img/00-workaf-job.png)
+
 ## Check it works
 
 ```sh
@@ -83,5 +85,14 @@ gh issue create -R <you>/my-floor -l factory \
 
 Within a minute the issue gets `factory:working`. A few minutes later a pull
 request is merged and the issue is closed.
+
+## If something is off
+
+| What you see | Why | Fix |
+|---|---|---|
+| A new repository is missing from **Repos › Add repos** | WorkAF refreshes that list only now and then | Wait a few minutes and reopen the list. Quitting and reopening WorkAF can also help |
+| A job fails with `target '<level>' not found on agent 'factory'` | An older `factory` node version is still registered (you upgraded this stack in place) | `docker compose down -v && docker compose up -d`. This clears the control plane's run history |
+| A level-4 run fails with `invalid_callback_url` | The control plane refuses private callback hosts | Keep `AGENTFIELD_WEBHOOK_ALLOWED_HOSTS: factory` in `compose.yaml` |
+| An issue gets `factory:failed` | A station stopped and said why | Read the last comment on the issue, and the run in AgentField |
 
 **Next:** [01 · One coder](../01-one-coder)
