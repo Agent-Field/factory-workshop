@@ -1,43 +1,46 @@
-# factory-workshop
+# Software factory workshop
 
 <p align="center">
   <img src="docs/media/hero.gif" alt="A GitHub issue labelled factory becomes a WorkAF job; AgentField runs planner, coder and reviewer; a risky plan waits for a person; a lead agent files issues that the factory builds" width="100%">
 </p>
 
 <p align="center">
-  <b>GitHub issue &rarr; WorkAF &rarr; AgentField agent nodes &rarr; merged pull request</b><br>
+  <b>GitHub issue &rarr; WorkAF &rarr; AgentField &rarr; merged pull request</b><br>
   Build a software factory on your laptop, one station at a time.
-  <a href="docs/media/hero.mp4">MP4 for slides</a>
 </p>
 
-Start with a single coding agent that turns a GitHub issue into a merged pull
-request. End with a crew of agents building a product from one paragraph, while
-a person signs off only where a mistake would be expensive.
+Most teams use AI one person at a time: each engineer with their own assistant,
+their own prompts, their own fixes. This workshop builds the other option, a
+shared factory. Issues go in, merged pull requests come out, and a person signs
+off only where a mistake would be expensive.
 
-```mermaid
-flowchart LR
-  You([you]) --> A[agent in WorkAF]
-  A -- issues<br/>label: factory --> GH[(GitHub)]
-  GH --> WF[WorkAF factory]
-  WF -- job --> AF[AgentField]
-  subgraph nodes[agent nodes: docker compose]
-    F[factory] --> P[planner]
-    F --> C[coder]
-    F --> R[reviewer]
-  end
-  AF --> F
-  C -- pull requests --> GH
+You start with one coding agent that turns an issue into a merged pull request.
+You end with a crew of agents building a small product from one paragraph.
+
+## What you need
+
+| | |
+|---|---|
+| **WorkAF** | The desktop app where you and your agents work. [Download WorkAF](https://agentfield.ai/downloads/workaf): [macOS, Apple silicon](https://github.com/Agent-Field/CodeAF/releases/download/workaf-stable/WorkAF-macos-arm64.dmg) · [macOS, Intel](https://github.com/Agent-Field/CodeAF/releases/download/workaf-stable/WorkAF-macos-x64.dmg) · [Windows](https://github.com/Agent-Field/CodeAF/releases/download/workaf-stable/WorkAF-windows-x64-setup.exe) · [Linux AppImage](https://github.com/Agent-Field/CodeAF/releases/download/workaf-stable/WorkAF-linux-x86_64.AppImage) · [Linux .deb](https://github.com/Agent-Field/CodeAF/releases/download/workaf-stable/WorkAF-linux-amd64.deb) |
+| **AgentField** | Nothing to install. `docker compose` in this repository runs the control plane and the agent nodes. The `af` command line is optional: `curl -fsSL https://agentfield.ai/install.sh \| bash` |
+| **Docker** | To run AgentField and the nodes. |
+| **GitHub CLI** | `gh`, signed in (`gh auth status`). |
+| **A model key** | An [OpenRouter](https://openrouter.ai) key. Any model OpenRouter serves works; you pick one per station. |
+
+## Quick start
+
+```sh
+git clone https://github.com/Agent-Field/factory-workshop && cd factory-workshop
+cp .env.example .env              # set OPENROUTER_API_KEY, and GH_TOKEN=$(gh auth token)
+docker compose up -d --build      # AgentField at http://localhost:8080
+scripts/new-floor.sh <you>/my-floor
 ```
 
-| Part | What it is |
-|---|---|
-| **AgentField** | The control plane at http://localhost:8080. Every run, every call between nodes and every pause for a person is visible there. |
-| **The nodes** | [`nodes/`](nodes). `coder`, `reviewer` and `planner` are stations: one coding-agent call each, in a fresh clone of your repository. `factory` writes no code; it moves an issue through the stations. |
-| **WorkAF** | Where you talk to agents. Its factory picks up labelled issues and hands them to AgentField. |
+Then connect WorkAF to AgentField and your repository: [00 · Set up](00-setup#3-connect-workaf).
 
 ## Steps
 
-Each step has a screen recording of WorkAF (left) and AgentField (right) on the real apps. Click a picture to open the step.
+Each step has a screen recording of WorkAF (left) and AgentField (right). Click a picture to open the step.
 
 <table>
 <tr>
@@ -106,16 +109,28 @@ Each level is one line in your repository:<br>
 </tr>
 </table>
 
-## Quick start
+## How it fits together
 
-```sh
-git clone https://github.com/Agent-Field/factory-workshop && cd factory-workshop
-cp .env.example .env              # OPENROUTER_API_KEY, GH_TOKEN=$(gh auth token)
-docker compose up -d --build      # http://localhost:8080
-scripts/new-floor.sh <you>/my-floor
+```mermaid
+flowchart LR
+  You([you]) --> A[agent in WorkAF]
+  A -- issues<br/>label: factory --> GH[(GitHub)]
+  GH --> WF[WorkAF factory]
+  WF -- job --> AF[AgentField]
+  subgraph nodes[agent nodes: docker compose]
+    F[factory] --> P[planner]
+    F --> C[coder]
+    F --> R[reviewer]
+  end
+  AF --> F
+  C -- pull requests --> GH
 ```
 
-Then connect WorkAF: [00 · Set up](00-setup#3-connect-workaf).
+| Part | What it does |
+|---|---|
+| **WorkAF** | Where people and agents meet. Its factory picks up labelled issues, and every decision that needs a person lands in one inbox. |
+| **AgentField** | The control plane: it runs the agent nodes, records every call between them, and pauses a run for a person. Open http://localhost:8080 to see every run. |
+| **The nodes** | [`nodes/`](nodes). `planner`, `coder` and `reviewer` are stations: one coding-agent call each, in a fresh clone of your repository. `factory` writes no code; it moves an issue through the stations. |
 
 ## Layout
 
@@ -129,10 +144,10 @@ Then connect WorkAF: [00 · Set up](00-setup#3-connect-workaf).
 | `floor/` | the starter repository `new-floor.sh` creates |
 | `scripts/` | `new-floor.sh`, `level.sh`, `run.sh` (run a level without WorkAF) |
 
-## Without WorkAF
+## Run a level without WorkAF
 
 ```sh
-scripts/run.sh solve_reviewed <you>/my-floor 12
+scripts/run.sh solve_reviewed <you>/my-floor 12   # level 2 on issue 12
 ```
 
 ## Known limitation
@@ -143,3 +158,9 @@ CodeAF v0.8.2 that SDK pins does not accept that flag. So the stations run the
 harness outside the watched context ([`nodes/work.go`](nodes/work.go)). The run
 graph, results, pauses and cancel all still work. This goes away with an SDK
 release that pins a newer CodeAF.
+
+## Learn more
+
+- [AgentField](https://agentfield.ai/agentfield) · [docs](https://agentfield.ai/docs) · [source](https://github.com/Agent-Field/agentfield)
+- [WorkAF](https://agentfield.ai/workaf)
+- Questions: [Discord](https://discord.gg/aBHaXMkpqh)

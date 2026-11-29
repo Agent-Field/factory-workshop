@@ -24,14 +24,13 @@ flowchart LR
 
 ![WorkAF and AgentField side by side: turn on the repository, route the factory label, four nodes online](../docs/media/00-setup.gif)
 
-[MP4 for slides](../docs/media/00-setup.mp4)
-
 ## You need
 
 - Docker
 - `gh`, signed in (`gh auth status`)
 - An [OpenRouter](https://openrouter.ai) key
-- WorkAF
+- [WorkAF](https://agentfield.ai/downloads/workaf), the desktop app (macOS, Windows, Linux)
+- AgentField needs no install: `docker compose` runs it below
 
 ## 1. Start AgentField and the nodes
 
@@ -95,8 +94,6 @@ What the factory does with an issue is one line in the repository, `.codeaf/fact
 Change it with `scripts/level.sh`; WorkAF re-reads the file within a few minutes, with no restart.
 
 ![Terminal: docker compose ps and the repo's factory.yaml; WorkAF Sources and Pipeline; level.sh switches the level and WorkAF picks it up](../docs/media/00-run-the-factory.gif)
-
-[MP4 for slides](../docs/media/00-run-the-factory.mp4)
 
 ## Check it works
 
